@@ -7,13 +7,13 @@ function Contact({ type, text }) {
     );
 }
 
-function Header({ name, email, phoneNumber }) {
+function Header({ info }) {
     return (
         <header>
-            <h1>{name}</h1>
+            <h1>{info.fullName}</h1>
             <div className="contacts">
-                <Contact type="email" text={email}></Contact>
-                <Contact type="phone" text={phoneNumber}></Contact>
+                <Contact type="email" text={info.email}></Contact>
+                <Contact type="phone" text={info.phoneNumber}></Contact>
             </div>
         </header>
     );
@@ -46,15 +46,13 @@ function DisplayInfo({ title, content }) {
     );
 }
 
-export default function Resume() {
-    const edu = { name: "UC", title: "LEI", startDate: "Sep 2023", endDate: "May 2026", location: "Coimbra, Portugal" };
-    const pro = { name: "Empresa", title: "SWE", startDate: "Jul 2026", endDate: "Present", description: "I do loads of work", location: "Coimbra, Portugal" };
+export default function Resume({ personalInfo, details }) {
     return (
         <div id="resume">
-            <Header></Header>
+            <Header info={personalInfo}></Header>
             <div className="content">
-                <DisplayInfo title={"Education"} content={[edu]}></DisplayInfo>
-                <DisplayInfo title={"Professional Experience"} content={[pro]}></DisplayInfo>
+                <DisplayInfo title={"Education"} content={details.education}></DisplayInfo>
+                <DisplayInfo title={"Professional Experience"} content={details.experience}></DisplayInfo>
             </div>
         </div>
     );
