@@ -40,7 +40,7 @@ function DisplayInfo({ title, content }) {
         <div className="display-info">
             <h2>{title}</h2>
                 {content.map(
-                    info => <Info info={info}></Info>
+                    info => <Info info={info} key={info.id}></Info>
                 )}
         </div>
     );
