@@ -1,7 +1,7 @@
 function Contact({ type, text }) {
     return (
         <div className="contact">
-            <img src={"./assets/" + {type}} alt={type} />
+            <img src={`./assets/${type}-outline.png`} alt={type} />
             <span>{text}</span>
         </div>
     );

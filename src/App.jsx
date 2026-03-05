@@ -58,9 +58,20 @@ function App() {
     });
   }
 
+  function handleDeleteSectionClick(e) {
+    const section = e.target.closest(".section");
+    const id = section.dataset.id;
+    const type = section.dataset.section;
+
+    setDetails({
+        ...details,
+        [type]: details[type].filter(obj => obj.id !== id)
+    });
+  }
+
   return (
     <>
-      <Info handlePersonalInfoChange={handlePersonalInfoChange} handleDetailsChange={handleDetailsChange} createEducationSection={createEducationSection} createExperienceSection={createExperienceSection} personalInfo={personalInfo} details={details}></Info>
+      <Info handlePersonalInfoChange={handlePersonalInfoChange} handleDetailsChange={handleDetailsChange} createEducationSection={createEducationSection} createExperienceSection={createExperienceSection} personalInfo={personalInfo} details={details} handleDeleteClick={handleDeleteSectionClick}></Info>
       <Resume personalInfo={personalInfo} details={details}></Resume>
     </>
   )
