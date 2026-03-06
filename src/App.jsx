@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import Info from './Info.jsx';
-import Resume from './Resume.jsx';
+import Info from './components/Info.jsx';
+import Resume from './components/Resume.jsx';
 import { mockPersonalInfo, mockDetails } from "./initialData.js";
-import './App.css'
+import './styles/App.css'
 
 function App() {
   const [personalInfo, setPersonalInfo] = useState(mockPersonalInfo);
