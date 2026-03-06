@@ -1,6 +1,6 @@
 function Contact({ type, text }) {
     return (
-        <div className="contact">
+        <div className="contact flex align-center">
             <img src={`./assets/${type}-outline.png`} alt={type} />
             <span>{text}</span>
         </div>
@@ -11,7 +11,7 @@ function Header({ info }) {
     return (
         <header>
             <h1>{info.fullName}</h1>
-            <div className="contacts">
+            <div className="contacts flex justify-center">
                 <Contact type="email" text={info.email}></Contact>
                 <Contact type="phone" text={info.phoneNumber}></Contact>
             </div>
@@ -21,13 +21,13 @@ function Header({ info }) {
 
 function Info({ info }) {
     return (
-        <div className="info">
-            <div>
+        <div className="info flex">
+            <div className="flex flex-column">
                 <span>{info.startDate} - {info.endDate}</span>
                 {info.location ? <span>{info.location}</span> : ""}
             </div>
-            <div>
-                <span>{info.name}</span>
+            <div className="flex flex-column">
+                <span className="bold">{info.name}</span>
                 <span>{info.title}</span>
                 {info.description ? <span>{info.description}</span> : ""}
             </div>
@@ -37,7 +37,7 @@ function Info({ info }) {
 
 function DisplayInfo({ title, content }) {
     return (
-        <div className="display-info">
+        <div className="display-info flex flex-column">
             <h2>{title}</h2>
                 {content.map(
                     info => <Info info={info} key={info.id}></Info>

@@ -1,3 +1,7 @@
+:root {
+  --main-color: #5b84d6;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -6,7 +10,6 @@
 
 #root {
   width: 100%;
-  height: 100%;
   padding: 2rem;
   display: flex;
   gap: 4rem;
@@ -21,12 +24,20 @@
   flex-direction: column;
 }
 
+.justify-center {
+  justify-content: center;
+}
+
 .space-between {
   justify-content: space-between;
 }
 
 .align-center {
   align-items: center;
+}
+
+.bold {
+  font-weight: bold;
 }
 
 img {
@@ -38,9 +49,15 @@ img[alt="delete"] {
   width: 20px;
 }
 
+#get-data, #resume {
+  box-shadow: 0px 0px 13px 3px rgba(0,0,0,0.20);
+}
+
 #get-data {
   padding: 1.5rem;
   width: 400px;
+  height: fit-content;
+  border-radius: 12px;
 }
 
 #get-data > form {
@@ -134,4 +151,51 @@ img[alt="delete"] {
 
 .sectionContainer {
   width: 100%;
+}
+
+#resume {
+  width: 600px;
+  min-height: 700px;
+  height: fit-content;
+}
+
+#resume > header {
+  background-color: var(--main-color);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.contacts {
+  margin-top: 12px;
+  gap: 16px;
+}
+
+.contact {
+  gap: 4px;
+}
+
+#resume > .content {
+  padding: 0 2rem 1.5rem 2rem;
+}
+
+.display-info {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.info {
+  gap: 32px;
+}
+
+.display-info > h2 {
+  margin-bottom: 12px;
+}
+
+.info:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.info > div {
+  text-align: left;
+  min-width: 150px;
 }
